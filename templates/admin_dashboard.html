@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard - Galaway HR{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+    <h1 class="display-5 mb-3">Admin Dashboard</h1>
+    <p class="lead mb-0">
+        Welcome, {{ current_user.username }}. Manage vacancies, applicants,
+        and recruitment activities from one place.
+    </p>
+</section>
+
+<section class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="dashboard-card h-100">
+            <p class="dashboard-label">Total Jobs</p>
+            <h3>{{ jobs_count }}</h3>
+            <p class="mb-0">Active and created job posts</p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="dashboard-card h-100">
+            <p class="dashboard-label">Total Applicants</p>
+            <h3>{{ applicants_count }}</h3>
+            <p class="mb-0">Candidates registered in the platform</p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="dashboard-card h-100">
+            <p class="dashboard-label">Total Applications</p>
+            <h3>{{ applications_count }}</h3>
+            <p class="mb-0">Applications submitted for vacancies</p>
+        </div>
+    </div>
+</section>
+
+<section class="row g-4">
+    <div class="col-lg-6">
+        <div class="action-panel h-100">
+            <h3 class="mb-3">Quick Actions</h3>
+            <p class="text-muted">
+                Use these shortcuts to manage the recruitment process efficiently.
+            </p>
+
+            <div class="d-grid gap-3 mt-4">
+                <a href="{{ url_for('create_job') }}" class="btn btn-primary btn-lg">
+                    Create New Job Posting
+                </a>
+                <a href="{{ url_for('applicants') }}" class="btn btn-outline-dark btn-lg">
+                    View Applicants
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="action-panel h-100">
+            <h3 class="mb-3">Platform Overview</h3>
+            <p>
+                This dashboard supports vacancy management, applicant tracking,
+                CV review, and future AI-powered candidate ranking and summarization.
+            </p>
+            <p class="mb-0">
+                As the system evolves, this area can also display notifications,
+                shortlisted candidates, and analytics on recruitment performance.
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}

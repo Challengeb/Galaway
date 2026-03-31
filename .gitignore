@@ -1,0 +1,7 @@
+.env
+__pycache__/
+*.pyc
+instance/
+galaway.db
+static/uploads/cvs/*
+!static/uploads/cvs/.gitkeep

@@ -1,0 +1,247 @@
+body {
+    background: #f4f7fb;
+    font-family: Arial, sans-serif;
+    color: #1f2d3d;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: #1b2a41;
+    font-weight: 700;
+}
+
+p {
+    color: #4b5b70;
+    line-height: 1.7;
+}
+
+.custom-navbar {
+    background: linear-gradient(90deg, #111827, #1f2937);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+.navbar-brand {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #ffffff !important;
+}
+
+.nav-link {
+    color: #e5e7eb !important;
+    font-weight: 500;
+    margin-left: 10px;
+}
+
+.nav-link:hover {
+    color: #fbbf24 !important;
+}
+
+.hero-section {
+    background: linear-gradient(135deg, #2563eb, #1e3a8a);
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    border-radius: 24px;
+    padding: 50px;
+    box-shadow: 0 12px 30px rgba(37, 99, 235, 0.22);
+}
+
+.hero-section h1,
+.hero-section p {
+    color: #ffffff;
+}
+
+.hero-card {
+    border-radius: 20px;
+}
+
+.hero-card ul {
+    padding-left: 20px;
+}
+
+.hero-card li {
+    margin-bottom: 12px;
+    color: #334155;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 35px;
+}
+
+.service-card,
+.info-card,
+.dashboard-card,
+.job-card {
+    border: none;
+    border-radius: 20px;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    transition: all 0.25s ease;
+}
+
+.service-card:hover,
+.info-card:hover,
+.job-card:hover {
+    transform: translateY(-6px);
+}
+
+.service-icon {
+    width: 58px;
+    height: 58px;
+    background: linear-gradient(135deg, #2563eb, #1e40af);
+    color: #ffffff;
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    margin-bottom: 18px;
+    font-weight: bold;
+}
+
+.stats-section {
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    padding: 30px 20px;
+}
+
+.stats-number {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #2563eb;
+}
+
+.page-banner {
+    background: linear-gradient(135deg, #0f172a, #1d4ed8);
+    color: white;
+    border-radius: 24px;
+    padding: 45px;
+    margin-bottom: 35px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
+}
+
+.page-banner h1,
+.page-banner p {
+    color: white;
+}
+
+.job-meta {
+    font-size: 0.95rem;
+    color: #64748b;
+}
+
+.badge-soft {
+    display: inline-block;
+    background: #e0ecff;
+    color: #1d4ed8;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-right: 8px;
+    margin-bottom: 8px;
+}
+
+.dashboard-card {
+    padding: 24px;
+}
+
+.dashboard-card h3 {
+    font-size: 2rem;
+    margin-bottom: 0;
+}
+
+.dashboard-label {
+    color: #64748b;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.action-panel {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.site-footer {
+    background: linear-gradient(90deg, #111827, #1f2937);
+}
+
+.footer-title {
+    color: #ffffff;
+    margin-bottom: 15px;
+}
+
+.footer-link {
+    color: #d1d5db;
+    text-decoration: none;
+    display: inline-block;
+    margin-bottom: 8px;
+}
+
+.footer-link:hover {
+    color: #fbbf24;
+}
+
+.footer-divider {
+    border-color: rgba(255, 255, 255, 0.15);
+    margin: 25px 0;
+}
+
+.table thead th {
+    background: #0f172a;
+    color: #ffffff;
+    border: none;
+}
+
+.table tbody tr {
+    background: #ffffff;
+}
+
+.form-section {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.btn {
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 30px 22px;
+    }
+
+    .navbar-brand {
+        font-size: 1.6rem;
+    }
+
+    .page-banner {
+        padding: 30px 22px;
+    }
+}
+.badge {
+    font-size: 0.8rem;
+    border-radius: 10px;
+}
+
+.table td, .table th {
+    vertical-align: middle;
+}
+
+.btn-sm {
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 6px 12px;
+}

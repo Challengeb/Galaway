@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}Create Job - Galaway HR{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+    <h1 class="display-5 mb-3">Create Job Posting</h1>
+    <p class="lead mb-0">
+        Add a new vacancy to the recruitment platform.
+    </p>
+</section>
+
+<div class="form-section">
+    <form method="POST">
+        {{ form.hidden_tag() }}
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                {{ form.title.label(class="form-label") }}
+                {{ form.title(class="form-control form-control-lg") }}
+            </div>
+
+            <div class="col-md-6">
+                {{ form.department.label(class="form-label") }}
+                {{ form.department(class="form-control form-control-lg") }}
+            </div>
+
+            <div class="col-md-6">
+                {{ form.location.label(class="form-label") }}
+                {{ form.location(class="form-control form-control-lg") }}
+            </div>
+
+            <div class="col-md-6">
+                {{ form.job_type.label(class="form-label") }}
+                {{ form.job_type(class="form-select form-select-lg") }}
+            </div>
+
+            <div class="col-12">
+                {{ form.description.label(class="form-label") }}
+                {{ form.description(class="form-control", rows="6") }}
+            </div>
+
+            <div class="col-12">
+                {{ form.requirements.label(class="form-label") }}
+                {{ form.requirements(class="form-control", rows="6") }}
+            </div>
+
+            <div class="col-12 mt-3">
+                {{ form.submit(class="btn btn-success btn-lg") }}
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}

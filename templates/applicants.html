@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% block title %}Applicants - Galaway HR{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+    <h1 class="display-5 mb-3">Applicant List</h1>
+    <p class="lead mb-0">
+        Review submitted applications, uploaded CVs, AI scores, and candidate summaries.
+    </p>
+</section>
+
+<div class="form-section">
+    <div class="table-responsive">
+        <table class="table table-bordered align-middle">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Job</th>
+                    <th>CV</th>
+                    <th>Score</th>
+                    <th>Summary</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for app in applications %}
+                <tr>
+                    <td>{{ app.applicant.full_name }}</td>
+                    <td>{{ app.applicant.email }}</td>
+                    <td>{{ app.job.title }}</td>
+                    <td>
+                        <div class="d-flex flex-column gap-2">
+                            <span>{{ app.cv_filename }}</span>
+                            <a href="{{ url_for('download_cv', filename=app.cv_filename) }}"
+                               class="btn btn-sm btn-outline-primary">
+                                Download CV
+                            </a>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="badge bg-primary">{{ app.ai_match_score }}%</span>
+                    </td>
+                    <td style="min-width: 280px;">{{ app.ai_summary }}</td>
+                    <td>
+                        {% if app.status == 'Shortlisted' %}
+                            <span class="badge bg-success px-3 py-2">Shortlisted</span>
+                        {% elif app.status == 'Rejected' %}
+                            <span class="badge bg-danger px-3 py-2">Rejected</span>
+                        {% else %}
+                            <span class="badge bg-secondary px-3 py-2">Pending</span>
+                        {% endif %}
+                    </td>
+                    <td style="min-width: 220px;">
+                        <div class="d-flex flex-wrap gap-2">
+                            <form method="POST"
+                                  action="{{ url_for('shortlist_application', application_id=app.id) }}"
+                                  onsubmit="return confirm('Are you sure you want to shortlist this candidate?');">
+                                <button type="submit" class="btn btn-sm btn-success">
+                                    Shortlist
+                                </button>
+                            </form>
+
+                            <form method="POST"
+                                  action="{{ url_for('reject_application', application_id=app.id) }}"
+                                  onsubmit="return confirm('Are you sure you want to reject this candidate?');">
+                                <button type="submit" class="btn btn-sm btn-danger">
+                                    Reject
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="8" class="text-center">No applications yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
